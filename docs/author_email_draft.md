@@ -12,7 +12,7 @@ The preprint also gives a deterministic strategyproof menu that guarantees 2/3-M
 
 The manuscript, the rational certificates, and the Lean checks are available here.
 
-- GitHub — [GitHub URL pending]
+- GitHub — https://github.com/zianyan233/truthful-mms-approximation
 - Zenodo — [Zenodo DOI pending]
 
 I would welcome your thoughts on how the six-good argument relates to your proof, and on any related public-ranking result I should cite.
