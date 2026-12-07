@@ -9,6 +9,7 @@ authors:
 license:
   - MIT
   - CC-BY-4.0
+doi: "10.5281/zenodo.24927845"
 preferred-citation:
   type: unpublished
   title: "Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation"
@@ -17,4 +18,5 @@ preferred-citation:
       given-names: Yuanhongde
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
+  doi: "10.5281/zenodo.24927845"
   notes: "Preprint in Computer Science and Game Theory (cs.GT)."

@@ -2,7 +2,7 @@
 
 **Yuanhongde Wang** · cs.GT · 7 December 2026 · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
-[![Zenodo DOI pending](https://img.shields.io/badge/Zenodo_DOI-pending-lightgrey)](#citation)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24927845.svg)](https://doi.org/10.5281/zenodo.24927845)
 
 The [paper](paper/main.pdf) follows Moshe Babaioff and Gefen Frosh’s *On the Limitations of Truthful Maximin Share Approximation*. It studies three agents with nonnegative additive values and an ex-post maximin share (MMS) guarantee. [Original preprint, v1](https://arxiv.org/abs/2611.41740v1)
 
@@ -67,6 +67,6 @@ cd paper && pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on
 
 ## Citation
 
-Cite Yuanhongde Wang, *Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation* (2026). The Zenodo DOI is pending. [Citation metadata](CITATION.cff)
+Cite Yuanhongde Wang, *Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation* (2026), [https://doi.org/10.5281/zenodo.24927845](https://doi.org/10.5281/zenodo.24927845). [Citation metadata](CITATION.cff)
 
 The preprint and its sources are © 2026 Yuanhongde Wang and carry CC BY 4.0. The verification code, formal proofs and certificates carry the MIT license. [Paper license](paper/LICENSE) · [Code license](LICENSE)
