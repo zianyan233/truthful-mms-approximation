@@ -1,0 +1,52 @@
+Verified 2026-12-07
+Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation
+Yuanhongde Wang · ORCID 0009-0002-0915-1481
+
+Paper
+  pdfTeX 1.40.25 and BibTeX 0.99d (TeX Live 2023/Debian).
+  cd paper && pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  Exit 0 for every command. The release-directory run had zero warnings, undefined
+  references/citations, or overfull/underfull boxes in any of the four outputs.
+  Repeated in a clean source checkout without auxiliary files. The final
+  main.log and main.blg had zero errors, warnings, unresolved references or
+  citations, and zero overfull/underfull boxes.
+  The delivered PDF has eight pages. Its title, author, subject and ORCID link
+  were checked, and all pages were rendered for layout inspection.
+
+Lean
+  Lean 4.33.1; mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+  PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/TruthfulMMS.lean
+  Exit 0. The external environment was read-only during verification.
+  20 public theorems audited. Zero warnings and zero proof placeholders.
+  Union of reported axioms = [propext, Classical.choice, Quot.sound].
+  Fresh run matched lean/verification.log byte-for-byte. The repository's own
+  Lake configuration, tested against the cached pinned dependencies, emitted
+  the identical log.
+
+Rational verification
+  Python 3.12.3, standard library only, OPENBLAS_NUM_THREADS=1.
+  Certificate replay and independent re-solve both exited 0.
+  diff -u against scripts/results.txt exited 0 for both transcripts.
+  Regenerated certificates.json matched the archived JSON byte-for-byte.
+  All 28 finite LPs had matching primal and dual objectives.
+  Labeled witness check: 4,096 allocations including disposal, 27 profiles,
+  162 deviations, 12 positive dual weights of 1/12. At alpha = 17/20 and
+  epsilon = 1/20, minimum worst additive regret = 1/120.
+  The unrestricted result for every alpha > 5/6 follows from the symbolic dual.
+  The all-m menu bound uses periodic prefix inequalities and the MMS exchange.
+  The common-ranking CUQ result has both a marginal obstruction and an attaining rule.
+  Lean checks the algebra and prefix certificates. The manuscript supplies
+  the mechanism-level arguments.
+
+Metadata and distribution
+  CFF validated against schema 1.2.0. Preprint title and ORCID agree across
+  the PDF, citation record and Zenodo metadata.
+  The original v1 HTML byline and PDF both identify Moshe Babaioff and Gefen Frosh.
+  Split license: MIT for verification artifacts, CC BY 4.0 for the paper.
+  GitHub and Zenodo links in the email draft are placeholders. DOI pending.
+
+SHA-256 of delivered artifacts
+  1166d506d2408c26c33431accf4e2fcbaeb53a62915ae7164ba3eae508376fed  paper/main.pdf
+  32a1eb08075710634cae503ef831363ae33f181738188a3d3f08b6fb8ee09d99  scripts/certificates.json
+  d8871cbcc106d3f255c2bb8d681c64c057add08b436687e875a30b1b9e9d7f73  scripts/results.txt
+  38c3d25bf0dcb0e287b183f74f4381be1ae8648e5924c8a3a7be6c9b43a3437b  lean/verification.log

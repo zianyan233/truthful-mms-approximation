@@ -1,0 +1,489 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation},
+  pdfauthor={Yuanhongde Wang},pdfsubject={Computer Science and Game Theory (cs.GT)},
+  pdfkeywords={maximin share, truthfulness in expectation, fair division, public rankings}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\MMS}{\operatorname{MMS}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\word}[1]{\texttt{#1}}
+\title{Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation}
+\author{Yuanhongde Wang\thanks{AI assistance was used in drafting the manuscript and preparing
+the verification artifacts. Exact rational programs check the finite certificates. Lean checks
+the support, dual and prefix inequalities identified in Appendix~\ref{app:checks}.
+The arguments connecting those calculations to mechanisms are given in the text.}\\[3pt]
+  \small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of her maximin share can each of three agents be guaranteed when reporting
+additive values truthfully is a dominant strategy in expectation? With unrestricted
+reports, six goods suffice to rule out every ex-post factor above $5/6$, even with
+free disposal. This improves the $6/7$ ceiling of Babaioff and Frosh. Twelve unilateral
+deviations give the obstruction. With publicly known rankings, a deterministic
+menu of four allocations guarantees $2/3$ for every number of goods, including
+when the agents rank them differently. For a common ranking we also determine the
+best ex-post guarantee under the cyclic-unit-quota item marginals of Babaioff,
+Feige and Manaker Morag. It is exactly $1/2$. Whether $5/6$ can be attained on
+the unrestricted domain remains open, as does the optimal common-ranking factor
+between $2/3$ and $9/10$.
+\end{abstract}
+
+\section{Information and guarantees}
+
+An agent who divides goods into three bundles and receives the least valuable one
+can secure her maximin share. For strategic agents there is a second requirement. Each agent must maximize her expected utility by reporting her values truthfully. Babaioff and Frosh~\cite{bf} used the outcomes at neighboring report
+profiles to bound the fairness of such lotteries. For three agents they obtained
+$6/7$ from nine goods with unrestricted reports, and $9/10$ from eight goods
+even when a common strict ranking is public. The two bounds ask different
+questions. In the latter model, rankings can be used to build the set of
+allocations an agent may choose from.
+
+Let $G$ be a finite set of $m$ indivisible goods. Three equally entitled agents
+have nonnegative additive valuations $v(S)=\sum_{g\in S}v(g)$. For $k\ge1$ write
+\[
+ \mu_k(v,G)=\max_{(T_1,\ldots,T_k)}\min_{j\le k}v(T_j),
+ \qquad \mu_v=\mu_3(v,G),
+\]
+where the maximum ranges over complete partitions with possibly empty parts.
+An allocation $D=(D_1,D_2,D_3)$ consists of disjoint bundles. Free disposal
+allows unallocated goods. At a report profile $p$, a mechanism draws $D$ from
+a lottery $M(p)$. It guarantees $\alpha$-MMS ex post if every supported
+allocation satisfies $p_i(D_i)\ge\alpha\mu_{p_i}$ for all $i$.
+Truthfulness in expectation (TIE), without transfers, requires
+\[
+ \E_{M(v,p_{-i})}v(D_i)\ \ge\ \E_{M(w,p_{-i})}v(D_i)
+\]
+for every agent, fixed $p_{-i}$, true type $v$ and admissible report $w$.
+For deterministic mechanisms this is strategyproofness (SP). In the
+public-ranking domain, each agent has a specified order of the goods and
+her admissible cardinal reports respect that order. We allow weakly decreasing
+values along the order and fix public tie-breaking.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Three-agent domain & Achievable factor & Upper bound\\
+\midrule
+Unrestricted reports, TIE & $1/3$ \cite{bt} & $5/6$ (Theorem~\ref{thm:six})\\
+Public common ranking, TIE & $2/3$ (deterministic, Theorem~\ref{thm:menu}) & $9/10$ \cite{bf}\\
+Common ranking, CUQ marginals & $1/2$ & $1/2$ (Theorem~\ref{thm:cuq})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The menu in the second row uses cardinal information from one agent and also works
+for distinct public rankings. Earlier picking sequences on public rankings give
+$2/(n+1)$ for $n$ agents~\cite[Theorem~5.4]{abm}. On unrestricted reports, Bu
+and Tao obtain $1/n$ under TIE~\cite{bt}. Babaioff, Feige and Manaker Morag
+obtain $2/3$ for two agents and $1/(H_{n-1}+2)$ for general $n$, with
+$H_j=\sum_{i=1}^j1/i$~\cite{bfm}. Ma, Tao and Wang give a uniform
+$1/6$ guarantee for the truncated proportional share, which dominates
+MMS~\cite{mtw}. The two-agent $2/3$ factor is tight~\cite{bf}.
+Our upper bound follows the profile-switching argument used for goods
+in~\cite[Section~4]{bf} and for chores in~\cite[Section~5]{ltwz}.
+
+\section{Six goods and twelve deviations}
+
+\begin{theorem}\label{thm:six}
+For three agents with unrestricted additive valuations, every TIE mechanism
+fails to guarantee $\alpha$-MMS for some six-good instance whenever
+$\alpha>5/6$. This holds with free disposal.
+\end{theorem}
+
+By monotonicity it suffices to consider $5/6<\alpha\le1$. Choose a rational
+$0<\varepsilon<\min\{1,6\alpha-5\}$. The goods come in pairs
+$B_1,B_2$, $D_1,D_2$, $U_1,U_2$. Our domain consists of the following
+three types, whose entries give the value of one good of each class.
+\begin{center}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Type & $B$ & $D$ & $U$ & MMS \\
+\midrule
+$H$ & 4 & 1 & 1 & 4 \\
+$L$ & 1 & 4 & 1 & 4 \\
+$A$ & $5+\varepsilon$ & 3 & 1 & 6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $H$, put each $B$ in its own part and the four other goods in the third.
+This attains the average of 4. Exchanging $B$ and $D$ proves the value for
+$L$. For $A$, the partition $BU,BU,DD$ has minimum 6. A partition with minimum
+greater than 6 would consist of three pairs, since every singleton has value
+less than 6. Some pair would miss both $B$'s and would be worth at most 6.
+
+\begin{lemma}\label{lem:support}
+Every $\alpha$-fair allocation of this instance satisfies the following
+constraints, for every permutation of the indicated agent names.
+\begin{enumerate}
+\item At $(A,L,H)$ the $A$-reporter's bundle has $H$-value at least 5.
+\item At $(A,H,H)$ the $A$-reporter's bundle $Y$ consists of both $D$'s
+and possibly some $U$'s. In particular $L(Y)-A(Y)=2$.
+\item At $(H,H,H)$ every good is allocated.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Integrality forces every $H$ or $L$ to receive value at least 4. An $A$
+must receive value greater than $5+\varepsilon$. Thus an $A$ who misses both
+$B$'s needs both $D$'s, since $DUU$ is worth only 5.
+
+At $(A,L,H)$, if $A$ took both $D$'s and no $B$, the $L$-reporter would
+need all four goods outside $D$, leaving nothing for $H$. Thus $A$ takes a
+$B$ and must take at least one additional good. At $(A,H,H)$, if $A$ took
+a $B$, some $H$ would miss both $B$'s and need all four other goods. The
+second $H$ would need the other $B$. A singleton $B$ falls short for $A$.
+The preceding observation now forces both $D$'s into $Y$. Adding a $U$
+changes $L(Y)$ and $A(Y)$ by the same amount. Finally, three fair $H$-bundles
+use at least $3\cdot4=12=H(G)$, and every good has positive $H$-value.
+\end{proof}
+
+\paragraph{The dual certificate.}
+For a unilateral deviation $e$, let $g_e$ be its expected gain measured
+at the true type. Use each of the following named switches once. Each arrow
+changes just the agent in the middle column.
+\begin{center}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+True profile up to permutation & Switch & Result up to permutation & Named edges\\
+\midrule
+$LHH$ & $H\to A$ & $LHA$ & 6\\
+$LHH$ & $L\to A$ & $AHH$ & 3\\
+$AHH$ & $A\to H$ & $HHH$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each edge has weight $1/12$. To compute $\sum_e g_e$, collect the incoming
+and outgoing utilities at each named profile. For an $LHH$ profile let
+$X$ be the $L$-bundle. The total utility subtracted there is at most
+$H(G)-H(X)+L(X)\le18$, since $L(S)-H(S)\le6$ for every $S$. The other
+profiles use Lemma~\ref{lem:support}. Each $AHH$ contributes
+$L(Y)-A(Y)=2$. Each $LHA$ contributes at least 5 in the units of the
+$H$ that changed to $A$. At $HHH$ the sum of the three incoming utilities
+is $A(G)=18+2\varepsilon$. These pointwise estimates survive averaging over any
+lotteries, even ones that distinguish agent names. Hence
+\begin{equation}\label{eq:dual}
+ \max_e g_e\ \ge\ \frac1{12}\sum_e g_e
+ \ \ge\ \frac{(18+2\varepsilon)-3\cdot18+3\cdot2+6\cdot5}{12}
+ =\frac{\varepsilon}{6}>0.
+\end{equation}
+This proves Theorem~\ref{thm:six}. Deterministic SP and universally truthful
+randomization are special cases. Appending goods worth zero to every type
+gives the same obstruction for each $m\ge6$.
+
+\paragraph{Why the fraction is $5/6$.}
+Keep $H,L$ fixed and use $(2c-u+\varepsilon,c,u)$ for $A$, with
+$0<u\le c$ and $0<\varepsilon<u$. The partition $BU,BU,DD$ and the pair
+argument again give $\mu_A=2c$. In the limit $\varepsilon\downarrow0$,
+the two bundles that the proof must exclude, $B$ and $DUU$, give
+\begin{equation}\label{eq:balance}
+ \min_{0<u\le c}\max\left\{1-\frac{u}{2c},\frac12+\frac{u}{c}\right\}
+ =\frac56.
+\end{equation}
+The first term decreases and the second increases. They agree at $u=c/3$.
+Taking $c=3$, $u=1$ yields the displayed instance. This calculation optimizes
+the two bundle exclusions within this family.
+
+\subsection{An exact finite instance}
+
+At $\varepsilon=1/20$ and $\alpha=17/20$, the minimum possible worst
+additive deviation gain on the full three-type cube is exactly $1/120$.
+For the lower bound, Table~\ref{tab:prices} gives the four contributions to
+\eqref{eq:dual}. For the matching upper bound the artifact supplies one
+normalized, fair lottery at each profile, in rational arithmetic. The unit of
+regret is the value unit in the type table. At $\alpha=5/6$ and the same
+$\varepsilon$, a different certificate gives zero regret on this cube.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Profile type & Named profiles & Fair allocations per profile & Least contribution\\
+\midrule
+$HHH$ & 1 & 6 & $181/10$\\
+$LHH$ & 3 & 224 & $-18$\\
+$AHH$ & 3 & 32 & $2$\\
+$ALH$ & 6 & 134 & $5$\\
+\bottomrule
+\end{tabular}
+\caption{Independent enumeration at $\alpha=17/20$, $\varepsilon=1/20$.
+Prices use unit edge weights. Multiply each price by its profile multiplicity,
+sum, and divide by 12. The other profiles have zero coefficient.}
+\label{tab:prices}
+\end{table}
+
+For each named profile the verifier ranges over $4^6=4{,}096$ assignments
+of goods to one of three agents or to disposal. It checks the lifted primal
+on all $3^3=27$ profiles and all $27\cdot3\cdot2=162$ unilateral deviations.
+Only twelve deviations carry positive dual weight. Appendix~\ref{app:checks}
+describes the optimization and the remaining finite controls.
+
+\section{A menu for public rankings}
+
+\begin{theorem}\label{thm:menu}
+For three agents with publicly known, possibly different rankings, a
+deterministic strategyproof mechanism gives each agent at least $2\mu_v/3$
+for every $m$. It allocates all goods and takes $O(m)$ time given the rankings.
+\end{theorem}
+
+Fix agent names $C,P,Q$ independently of the reports. To construct each of
+four possible allocations, run the corresponding picking word in
+Table~\ref{tab:words} for $m$ positions. At a letter, give the named agent
+her best remaining good according to her public order. Elicit $C$'s values
+and return the allocation in which she places the highest value on her own
+bundle. Break ties in favor of the lowest row number. Each agent has a
+pointer into her public list, so a good already taken can be skipped at most
+once per list in each word. All four allocations are fixed before the cardinal
+report. The chooser's truthful report selects a true maximizer, and the other
+agents' cardinal reports have no effect. This proves the incentive claim.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Row & First nine letters & Repeating block & First positions of $P,Q$\\
+\midrule
+1 & \word{CPQQPQQPQ} & \word{QPQQPQQPQ} & $(2,3)$\\
+2 & \word{PCQQPQQQP} & \word{QCQQPQQQP} & $(1,3)$\\
+3 & \word{PQCPQCCQC} & \word{PQCPQCCQC} & $(1,2)$\\
+4 & \word{PQCCQPQQP} & \word{QQPQQPQQP} & $(1,2)$\\
+\bottomrule
+\end{tabular}
+\caption{The four menu alternatives. Repeat the second block starting at
+position 10 and truncate at any length, including inside the first block.}
+\label{tab:words}
+\end{table}
+
+\subsection{Counting positions in a common order}
+
+First suppose all agents use the same order. For one agent let
+$v_1\ge\cdots\ge v_m\ge v_{m+1}=0$ denote her values. If $N(t)$ is the
+number of positions assigned to her through rank $t$, then
+\begin{equation}\label{eq:abel}
+ v(\text{assigned bundle})=\sum_{t=1}^m(v_t-v_{t+1})N(t).
+\end{equation}
+Indeed, a pick at position $j$ contributes $\sum_{t=j}^m(v_t-v_{t+1})=v_j$.
+Moreover, in any three-part MMS partition at most $r-1$ parts meet the first
+$r-1$ goods. Thus the suffix from $r$ onward has value at least
+$(4-r)\mu_v$ for $r=1,2,3$. Zero padding at the end covers short lists.
+
+Let $N_{sa}(t)$ count the occurrences of agent $a$ in the first $t$ letters
+of row $s$. For the chooser take $w=(2,2,4,1)/9$. The two inequalities we
+will use are
+\begin{align}
+ \sum_s w_s N_{sC}(t)&\ge 2t/9,\label{eq:chooser}\\
+ 3(4-r)N_{sa}(t)&\ge2\pos{t-r+1}.
+ \label{eq:passive}
+\end{align}
+In \eqref{eq:passive}, $s\in\{1,2,3\}$, $a\in\{P,Q\}$, and $r$ is the
+first occurrence of $a$ in that row. Here $x_+=\max\{0,x\}$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Chooser excess & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$t=1,\ldots,9$   & 0 & 0 & 3 & 2 & 0 & 2 & 4 & 2 & 4\\
+$t=10,\ldots,18$ & 2 & 2 & 4 & 2 & 0 & 2 & 4 & 2 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are $9\sum_s w_sN_{sC}(t)-2t$, in position order within each
+block. The repeating blocks have respectively $0,1,4,0$ chooser picks. Their
+weighted sum is 2, so the excess recurs every nine positions after the
+first block. For \eqref{eq:passive}, in column order
+$(1,P),(1,Q),(2,P),(2,Q),(3,P),(3,Q)$, the minimum slack over $t=1,\ldots,9$
+is $(0,0,1,0,0,0)$, and the same minima hold over $t=10,\ldots,18$.
+The six increments in counts per repeating block are $(3,6,2,6,2,3)$.
+Multiplication by $3(4-r)$ gives 18 in each column, exactly the increment
+on the right of \eqref{eq:passive}. Both inequalities therefore hold for
+all $t\ge0$.
+
+Apply \eqref{eq:abel} to \eqref{eq:chooser}. The weighted mean of the four
+chooser utilities is at least $2v(G)/9\ge2\mu_v/3$, so her favorite has
+at least this value. The weights enter only the proof. Similarly,
+\eqref{eq:passive} gives each passive agent in rows 1--3 at least
+$2/[3(4-r)]$ times the value of the suffix starting at $r$. The suffix
+bound makes this at least $2\mu_v/3$ for each of the two agents separately.
+
+\subsection{Deleting ranks three and four}
+
+\begin{lemma}\label{lem:delete}
+For any decreasing nonnegative list with at least four goods, removing ranks
+3 and 4 leaves two-agent MMS at least the original three-agent MMS.
+\end{lemma}
+\begin{proof}
+In an optimal three-part partition some part $T$ contains at least two of
+the first four goods. Suppose $k$ of ranks 3 and 4 are in $T$. Then $T$
+contains at least $2-k$ goods from ranks 1 and 2. Discard part $T$ and
+replace the $2-k$ removed goods in the two surviving parts by that many
+distinct goods from ranks 1 and 2 in $T$. Each replacement weakly increases
+the value of its part. Distribute any remaining goods between the two parts.
+\end{proof}
+
+In row 4, $C$ takes ranks 3 and 4. On the residual list, the word for $P,Q$
+is \word{PQQ} repeated. Agent $P$ gets the first of every three goods, hence
+at least one third of the residual total. Agent $Q$ gets the first two
+of every three goods in the suffix starting at residual position 2, hence at
+least two thirds of that suffix. These estimates also hold in a terminal
+incomplete triple. For either agent the residual total is at least twice her
+residual two-agent MMS, and the suffix after the first good is at least
+that MMS because one of the two parts avoids that good. Lemma~\ref{lem:delete}
+now gives $2\mu_v/3$ to each passive agent. If $m<4$, append goods of value
+zero for this argument. The residual picking bound is the two-agent
+public-ranking construction of~\cite[Section~5]{abm}.
+
+\subsection{Different orders and a tight example}
+
+At step $j$ of any word exactly $j-1$ goods have been taken. At least one of
+the current agent's own top $j$ goods remains. Thus she receives a good worth
+at least her personal rank-$j$ value. Summing over her letters shows that
+her bundle in every row weakly dominates, in value, her bundle of positions
+in her own sorted list. Sorting preserves MMS. The passive bounds therefore
+hold row by row, and the best actual chooser bundle is worth at least the
+best of her four position bundles. This completes the proof of
+Theorem~\ref{thm:menu}.
+
+The factor is tight for this menu. On seven commonly ranked goods give
+$C,P$ unit values and give $Q$ the row $(3,1,1,1,1,1,1)$. The chooser
+gets $1,1,3,2$ goods in the respective rows, so she selects row 3. Agent
+$Q$ receives ranks 2 and 5, worth 2. Her MMS is 3, attained by isolating
+rank 1 and splitting the other goods into two triples. Adding
+$(7,6,\ldots,1)\tau$ to each row makes the orders strict. The chooser's lead
+persists for sufficiently small $\tau>0$. MMS is continuous as a maximum of
+finitely many minima of linear functions, so the ratio tends to $2/3$ on
+strict common orders as well.
+
+\section{A ceiling imposed by item marginals}
+
+A lottery implements given marginals if each agent's probability of receiving
+each good equals its prescribed fraction. The cyclic-unit-quota (CUQ)
+fractional mechanism of Babaioff, Feige and Manaker Morag averages over cyclic
+shifts of the agents~\cite[Section~3]{bfm}. In one shift the first two agents
+each take one favorite remaining good and the last receives the rest. At a
+common strict order, each agent occupies each role once, so her marginal for
+each good is $1/3$. With a short list the roles simply stop when goods run out.
+An implementation can correlate assignments across goods, even as a function
+of the reported cardinal values.
+
+\begin{theorem}\label{thm:cuq}
+On three-agent common rankings, the largest ex-post MMS factor attainable
+by an implementation of the CUQ marginals is $1/2$. The upper bound holds on
+strict rankings and the lower bound permits ties with public tie-breaking.
+\end{theorem}
+\begin{proof}
+First take $(4,4,1,1,1,1)$ for agent 1 and unit values for agents 2 and 3.
+Their MMS values are $4,2,2$. Above factor $1/2$, each unit agent needs two
+goods. If agent 1 missed both leaders, her bundle would need at least three
+goods. Seven goods would be required. Thus agent 1 must receive at least
+one leader in every fair outcome, while the sum of her two leader marginals
+is $2/3$.
+
+For strict rankings at fixed $\alpha>1/2$, add $(6,5,4,3,2,1)\tau$ to each
+row, with $0<\tau<\min\{(2\alpha-1)/6,(4\alpha-2)/7\}$. MMS weakly
+increases. A unit agent's best singleton is now worth $1+6\tau<2\alpha$.
+Agent 1's best two goods outside the leaders have total $2+7\tau<4\alpha$.
+The same count contradicts uniform marginals.
+
+For attainment, repeat \word{PQRR} on the ranked list and uniformly permute
+the three agent names assigned to roles $P,Q,R$, independently of reports.
+Each good goes to each agent with probability $1/3$. In each realization $P$
+gets the first of each four goods. On the suffix after rank 1, $Q$ gets the
+first of each four. On the suffix after rank 2, $R$ gets the first two of
+each four. Decreasing values give at least $1/4,1/4,1/2$ of the respective
+suffix values, including a final incomplete block. Those suffixes are worth
+at least $3\mu_v,2\mu_v,\mu_v$ to the agent carrying the corresponding role.
+This gives every agent at least half her MMS. The allocation uses the
+public-order picking sequence of~\cite[Theorem~5.4]{abm}.
+\end{proof}
+
+\section{Open bounds}
+
+The unrestricted three-agent TIE factor lies between $1/3$ and $5/6$.
+A mechanism attaining $5/6$ on the full additive domain remains unknown.
+The zero-regret certificate at the endpoint covers only the displayed finite
+cube. For common public rankings the optimal TIE factor lies in $[2/3,9/10]$.
+The menu attains its lower endpoint deterministically, even for different
+public orders. Improving on it could involve a richer cardinal menu or
+randomization. Theorem~\ref{thm:cuq} rules out one particular choice of
+marginals for such an improvement. Determining the optimal guarantee when
+cardinal reports can change those marginals remains open.
+
+\appendix
+\section{Exact verification}\label{app:checks}
+
+At each profile $p$, enumerate all feasible assignments and retain the set
+$\mathcal D_p$ meeting the fairness threshold. The primal has a variable
+$x_{pD}\ge0$ per retained assignment, with $\sum_D x_{pD}=1$. For an edge
+$e=(p,i,b)$ put $a=p_i$ and $q=(b,p_{-i})$. Its constraint is
+\[
+ g_e(x)=\sum_{D\in\mathcal D_q}x_{qD}\,a(D_i)
+       -\sum_{D\in\mathcal D_p}x_{pD}\,a(D_i)\le r.
+\]
+Minimize $r\ge0$. Equivalently use a zero-gain row alongside all deviations.
+A pure policy selects one fair allocation at every profile. Given a
+distribution over rows, the minimum weighted gain over all pure policies
+is the sum of the separate profile minima. This gives dual pricing without
+enumerating the product of all profile menus. The solver adds best responses
+to a restricted matrix game and solves its rational subproblems by simplex.
+The replay verifier checks fair primal support, probability normalization,
+all included deviations and the minimum dual price. Equality of the two
+bounds certifies optimality in each named finite problem.
+
+To compress the computation one may uniformly relabel agents before applying
+a mechanism, then undo the relabeling. This averages the deviation gains,
+preserves ex-post fairness, and gives equal treatment to equal reports.
+Identically valued goods can also be represented by class counts. The saved
+primal lotteries use these symmetries. The independent six-good verifier
+lifts them to labeled profiles and prices the named dual using bit masks.
+For comparison with \eqref{eq:dual}, write $R_H,R_L,R_A$ for the gains in
+the three switch classes in their displayed order. With $x=\E H(X)$ at $LHH$
+and $y=\E L(Y)$ at $AHH$, anonymity and the support lemma give
+\[
+ 2R_H\ge x-2,\qquad R_L\ge y-x-6,\qquad
+ R_A\ge 8+2\varepsilon/3-y.
+\]
+For example, each $H$ at $LHH$ gets at most $(12-x)/2$ in expectation, and
+each deviating $A$ at $HHH$ gets $A(G)/3$ by anonymity. Weighting the gains
+by $1/2,1/4,1/4$ recovers the same regret bound.
+
+\paragraph{Finite controls.}
+The archive gives exact primal and dual certificates for 28 problems.
+On the six-good cube the other tested positive optima are $1/600$ at
+$(\varepsilon,\alpha)=(1/100,251/300)$ and $1/48$ at $(1/8,7/8)$.
+At $(1/20,4/5)$ the optimum is zero. A separate family with class sizes
+$(1,2,k)$ uses the types
+\[
+ (1,k+1,1),\quad (3-1/20,k,1),\quad
+ (k+1,k+1-\lfloor k/2\rfloor,1).
+\]
+For $1\le k\le5$ its full cubes have zero regret at both $251/300$ and $6/7$.
+On the restricted source-chain comparisons the eight-good control gives zero
+at $17/20$, and the nine-good control gives $1/120$ at $87/100$.
+
+For the common-order one-deviation controls with $n=3,4$, at $89/100$ the
+regret is zero for both tested sizes $m=n+4,n+5$. At $91/100$ it is zero
+at the smaller size and equals $1/60,1/80$, respectively, at the larger size.
+The strict two-type full cubes at $(n,m)=(3,8),(4,7)$ are feasible at $89/100$.
+The unrestricted two-agent four-good control gives $3/1000$ at $7/10$.
+All these numbers use the valuations and switches recorded in the archive.
+
+\paragraph{Scope of the checks.}
+The archive records the lotteries and dual weights as rational numbers.
+The Python verifier can either solve the games from scratch or replay the
+certificates. The companion Lean file proves the threshold and support implications, the weighted dual arithmetic,
+the minimum in \eqref{eq:balance}, the counts in \eqref{eq:chooser}
+and \eqref{eq:passive} for arbitrary prefix length, Abel summation, the
+residual picking bounds, and the CUQ counting and marginal contradiction.
+The profile-to-lottery argument, the MMS partition exchange and the conversion
+to distinct public orders are proved in the manuscript. Build commands and
+the checked transcripts accompany the source.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

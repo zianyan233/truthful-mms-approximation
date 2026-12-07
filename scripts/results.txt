@@ -1,0 +1,37 @@
+Exact worst additive regret in each test (zero is TIE on that LP).
+six-good-eps=1/20-alpha=4/5: n=3 m=6 alpha=4/5 profiles=10 IC=36 MMS=4,4,6 primal=dual=0
+six-good-eps=1/20-alpha=5/6: n=3 m=6 alpha=5/6 profiles=10 IC=36 MMS=4,4,6 primal=dual=0
+six-good-eps=1/100-alpha=251/300: n=3 m=6 alpha=251/300 profiles=10 IC=36 MMS=4,4,6 primal=dual=1/600
+six-good-eps=1/20-alpha=17/20: n=3 m=6 alpha=17/20 profiles=10 IC=36 MMS=4,4,6 primal=dual=1/120
+six-good-eps=1/8-alpha=7/8: n=3 m=6 alpha=7/8 profiles=10 IC=36 MMS=4,4,6 primal=dual=1/48
+chain-4-251/300: n=3 m=4 alpha=251/300 profiles=10 IC=36 MMS=2,1,2 primal=dual=0
+chain-4-6/7: n=3 m=4 alpha=6/7 profiles=10 IC=36 MMS=2,1,2 primal=dual=0
+chain-5-251/300: n=3 m=5 alpha=251/300 profiles=10 IC=36 MMS=3,59/20,3 primal=dual=0
+chain-5-6/7: n=3 m=5 alpha=6/7 profiles=10 IC=36 MMS=3,59/20,3 primal=dual=0
+chain-6-251/300: n=3 m=6 alpha=251/300 profiles=10 IC=36 MMS=4,79/20,4 primal=dual=0
+chain-6-6/7: n=3 m=6 alpha=6/7 profiles=10 IC=36 MMS=4,79/20,4 primal=dual=0
+chain-7-251/300: n=3 m=7 alpha=251/300 profiles=10 IC=36 MMS=5,99/20,5 primal=dual=0
+chain-7-6/7: n=3 m=7 alpha=6/7 profiles=10 IC=36 MMS=5,99/20,5 primal=dual=0
+chain-8-251/300: n=3 m=8 alpha=251/300 profiles=10 IC=36 MMS=6,119/20,6 primal=dual=0
+chain-8-6/7: n=3 m=8 alpha=6/7 profiles=10 IC=36 MMS=6,119/20,6 primal=dual=0
+source-chain-8: n=3 m=8 alpha=17/20 profiles=4 IC=3 MMS=6,119/20,6 primal=dual=0
+source-chain-9: n=3 m=9 alpha=87/100 profiles=4 IC=3 MMS=7,139/20,7 primal=dual=1/120
+rank-star-3-7-89/100: n=3 m=7 alpha=89/100 profiles=2 IC=1 MMS=9,8 primal=dual=0
+rank-star-3-7-91/100: n=3 m=7 alpha=91/100 profiles=2 IC=1 MMS=9,8 primal=dual=0
+rank-star-3-8-89/100: n=3 m=8 alpha=89/100 profiles=2 IC=1 MMS=199/20,9 primal=dual=0
+rank-star-3-8-91/100: n=3 m=8 alpha=91/100 profiles=2 IC=1 MMS=199/20,9 primal=dual=1/60
+rank-star-4-8-89/100: n=4 m=8 alpha=89/100 profiles=2 IC=1 MMS=9,8 primal=dual=0
+rank-star-4-8-91/100: n=4 m=8 alpha=91/100 profiles=2 IC=1 MMS=9,8 primal=dual=0
+rank-star-4-9-89/100: n=4 m=9 alpha=89/100 profiles=2 IC=1 MMS=199/20,9 primal=dual=0
+rank-star-4-9-91/100: n=4 m=9 alpha=91/100 profiles=2 IC=1 MMS=199/20,9 primal=dual=1/80
+strict-full-3-8: n=3 m=8 alpha=89/100 profiles=4 IC=6 MMS=99513/10000,90011/10000 primal=dual=0
+strict-full-4-7: n=4 m=7 alpha=89/100 profiles=5 IC=8 MMS=89507/10000,70007/10000 primal=dual=0
+two-agent-control: n=2 m=4 alpha=7/10 profiles=6 IC=18 MMS=3,3,1 primal=dual=3/1000
+Independent labeled check: 4096 allocations incl. disposal, 27 profiles, 162 ICs,
+12 dual edges of weight 1/12; exact primal and dual = 1/120
+Strict CUQ control at alpha=51/100: every fair outcome gives the first
+agent a top-two good; required expected count >= 1, CUQ count = 2/3.
+Public-order allocation entry point and rank dominance checked on m=1,...,8.
+Nine times chooser prefix surplus above (2/9)t, t=1,...,18: 0 0 3 2 0 2 4 2 4 2 2 4 2 0 2 4 2 4
+All six passive prefix inequalities and all periodic increments verified.
+Tight example for this menu: bundles ((3, 6, 7), (1, 4), (2, 5)) Q utility 2, MMS 3.

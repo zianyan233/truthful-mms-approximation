@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these results or their verification artifacts."
+type: software
+title: "Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  notes: "Preprint in Computer Science and Game Theory (cs.GT)."

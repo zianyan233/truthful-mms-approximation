@@ -1,0 +1,11 @@
+.build/
+.lake/
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+*.olean
+*.ilean

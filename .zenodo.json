@@ -1,0 +1,20 @@
+{
+  "title": "Sharper Impossibilities and Public-Ranking Mechanisms for Truthful Maximin Share Allocation",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>For three agents with additive valuations, six goods rule out every truthful-in-expectation ex-post MMS guarantee above 5/6, even with free disposal. With public rankings, a deterministic four-allocation menu guarantees 2/3-MMS for every number of goods. On a common ranking, the optimal implementation of the cyclic-unit-quota marginals gives exactly 1/2-MMS. The accompanying Python and Lean artifacts verify the finite certificates and supporting inequalities.</p><p>The preprint is licensed under CC BY 4.0. The verification code and certificates are licensed under MIT.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "cs.GT",
+    "fair division",
+    "maximin share",
+    "truthfulness in expectation",
+    "public rankings"
+  ]
+}
